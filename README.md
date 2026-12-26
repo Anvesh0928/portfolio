@@ -1,6 +1,6 @@
 # Anvesh Tiwari · Software Developer
 
-[Portfolio](https://portfolio-vert-seven-90.vercel.app/) · [Résumé](Anvesh-Tiwari-Resume.pdf)
+[Portfolio](https://anveshtiwari.vercel.app/) · [Résumé](Anvesh-Tiwari-Resume.pdf)
 
 The portfolio includes three stand-alone demos. No login, database, user tracking or API keys are needed. Demo state resets on reload.
 
