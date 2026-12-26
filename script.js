@@ -1,31 +1,27 @@
-const themeToggle = document.querySelector('#theme-toggle');
-const contactForm = document.querySelector('#contact-form');
-const formNote = document.querySelector('#form-note');
-
-function setTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('portfolio-theme', theme);
-
-    if (theme === 'dark') {
-        themeToggle.textContent = ' Light';
-        themeToggle.setAttribute('aria-label', 'Switch to light theme');
-    } else {
-        themeToggle.textContent = ' Dark';
-        themeToggle.setAttribute('aria-label', 'Switch to dark theme');
-    }
+const theme = document.querySelector('#theme');
+function setTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  theme.textContent = mode === 'dark' ? '☀' : '☾';
+  theme.setAttribute('aria-label', mode === 'dark' ? 'Use light theme' : 'Use dark theme');
 }
+let initial = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+try { initial = localStorage.getItem('portfolio-theme') || initial; } catch {}
+setTheme(initial);
+theme.hidden = false;
+theme.onclick = () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme); } catch {}
+};
 
-const savedTheme = localStorage.getItem('portfolio-theme');
-const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-setTheme(savedTheme || preferredTheme);
-
-themeToggle.addEventListener('click', () => {
-    const currentTheme = document.documentElement.dataset.theme || 'light';
-    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-});
-
-contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    formNote.textContent = 'Thanks for your message! Please contact me directly through email for now.';
-    contactForm.reset();
-});
+const copy = document.querySelector('#copy');
+const statusText = document.querySelector('[role=status]');
+copy.hidden = !navigator.clipboard;
+copy.onclick = async () => {
+  const email = document.querySelector('.email');
+  try {
+    await navigator.clipboard.writeText(email.href.slice(7));
+    statusText.textContent = 'Copied!';
+  } catch {
+    statusText.textContent = 'Please copy the address manually.';
+  }
+};

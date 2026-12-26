@@ -1,54 +1,19 @@
-# Anvesh Tiwari - Personal Portfolio Website
+# Anvesh Tiwari · Software Developer
 
-Welcome to my personal portfolio repository! This is a simple, beginner-friendly personal portfolio website created using fundamental web development technologies (**HTML5** and **CSS3**).
+Personal portfolio featuring my AstroBharatAI internship, education and selected software projects.
 
----
+- [Parashari AI](https://github.com/Anvesh0928/parashari-ai) — local question answering with FastAPI and ChromaDB
+- [Smart Tracker](https://github.com/Anvesh0928/Expense-Tracker) — expense tracking with Express and MongoDB
+- [Ocean Rush](https://github.com/Anvesh0928/Ocean-Rush-Underwater-Adventure) — Canvas game and Flask leaderboard
 
-## 📌 Project Overview
+[View résumé](Anvesh-Tiwari-Resume.pdf) · [Email](mailto:anveshtiwari190@gmail.com)
 
-This portfolio website showcases my profile, technical skills, projects, educational background, and contact information. It is designed to be clean, readable, and easy to maintain.
+## Local preview
 
----
+Run `python3 -m http.server 8000` in the repository root and open http://localhost:8000. No build step, credentials or third-party scripts are required.
 
-## 🛠️ Technologies Used
+The page uses semantic HTML, responsive CSS and vanilla JavaScript. The theme switch stores a preference locally. Email links open the visitor's mail app. Copying the address requires clipboard support on HTTPS or localhost.
 
-- **HTML5**: For semantic structure and web elements.
-- **CSS3**: For styling, page layout, and visual presentation (styled using named CSS colors for easy understanding).
+## Maintenance
 
-
-## 📂 Project Structure
-
-text
-Portfolio/
-├── index.html        # Main HTML file containing webpage content
-├── style.css         # CSS stylesheet for styling the portfolio
-├── ProfilePhoto.jpeg # Profile picture
-└── README.md         # Documentation for the project
-```
-
----
-
-## 📄 Website Sections
-
-1. **Header & Navigation**: Displays the name, job title, and quick navigation links.
-2. **About Me**: Brief intro and profile picture.
-3. **Skills**: List of technical skills (HTML, CSS, JavaScript, React.js, Node.js, Express.js, GitHub).
-4. **Projects**: Showcase of projects with live view links.
-5. **Education**: Educational details presented in a structured table.
-6. **Contact Me**: Interactive contact form for messages.
-7. **Footer**: Social profiles and direct contact links (Email, GitHub, LinkedIn).
-
-## 🚀 How to Run the Project
-
-1. Download or clone this repository to your local computer.
-2. Open the project folder.
-3. Double-click on `index.html` (or right-click and choose **Open with** -> your preferred web browser like Chrome, Edge, or Firefox).
-
-
-## 🧑‍💻 Author
-
-- **Name**: Anvesh Tiwari
-- **Role**: Web Developer
-- **GitHub**: [github.com/anvesh0928](https://github.com/anvesh0928)
-- **LinkedIn**: [linkedin.com/in/anvesh0928](https://www.linkedin.com/in/anvesh0928)
-- **Email**: [anveshtiwari190@gmail.com](mailto:anveshtiwari190@gmail.com)
+Keep the résumé filename and portrait path in sync with index.html. Before publishing, check the anchor links, project disclosures, PDF download, keyboard navigation and both themes at phone and desktop widths.
