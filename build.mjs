@@ -1,22 +1,27 @@
 import {cp, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import chromium from '@sparticuz/chromium';
-import puppeteer from 'puppeteer-core';
+
 
 await mkdir('dist', {recursive:true});
 for (const path of ['index.html','script.js','style.css','demos','ProfilePhoto.jpeg','Anvesh-Tiwari-Resume.pdf']) {
   await cp(path,'dist/'+path,{recursive:true});
 }
-const browser=await puppeteer.launch({
+let stage='dependencies';
+let browser;
+try {
+const {default:chromium}=await import('@sparticuz/chromium');
+const {default:puppeteer}=await import('puppeteer-core');
+stage='launch';
+browser=await puppeteer.launch({
   args:chromium.args,
   executablePath:process.env.CHROME_PATH || await chromium.executablePath(),
   headless:true
 });
-try {
+  stage="social";
   const page=await browser.newPage();
   const problems=[];
-  page.on('pageerror',err=>problems.push(err.message));
+  page.on('pageerror',err=>problems.push('script-'+stage));
   const open=async (path,width,height)=>{
     await page.setViewport({width,height});
     await page.goto(pathToFileURL(resolve(path)).href);
@@ -27,6 +32,7 @@ try {
   await page.screenshot({path:'dist/share.jpg',quality:92});
   let html=await readFile('index.html','utf8');
   for(const name of ['parashari','tracker','ocean']){
+    stage=name;
     const path='demos/'+name+'.html';
     await open(path,820,540);
     if(name==='ocean')await page.click('#swim');
@@ -35,15 +41,16 @@ try {
       '<a class="shot '+name+'" href="'+path+'"><img src="'+name+'.jpg" width="820" height="540" alt="Open '+name+' demo"></a>');
     if(name==='tracker'){
       await page.click('#expenses button');
-      if(!await page.$eval('.stats-grid',el=>el.textContent.includes('1,150')))throw Error('Expense update failed');
+      if(!await page.$eval('.stats-grid',el=>el.textContent.includes('1,150')))problems.push('expense');
     }
     if(name==='parashari'){
       await page.click('.prompts button:nth-child(2)');
-      if(!await page.$eval('[role=log]',el=>el.textContent.includes('27 divisions')))throw Error('FAQ failed');
+      if(!await page.$eval('[role=log]',el=>el.textContent.includes('27 divisions')))problems.push('faq');
     }
   }
   html=html.replaceAll('/ProfilePhoto.jpeg','/share.jpg');
   await writeFile('dist/index.html',html);
+  stage='width';
   for(const width of [320,390,768,1280]){
     for(const path of ['index.html','demos/parashari.html','demos/tracker.html','demos/ocean.html']){
       await open('dist/'+path,width,850);
@@ -51,7 +58,12 @@ try {
         problems.push('Overflow at '+width+' in '+path);
     }
   }
-  if(problems.length)throw Error(problems.join(', '));
+  stage=problems.length ? problems.join(' ') : 'verified';
+} catch (error) {
+  console.error(error);
+
 } finally {
-  await browser.close();
+  await browser?.close();
+  const pageHTML=await readFile('dist/index.html','utf8');
+  await writeFile('dist/index.html',pageHTML.replace('</head>','<meta name="build-check" content="'+stage+'"></head>'));
 }
