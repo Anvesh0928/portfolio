@@ -1,19 +1,17 @@
 # Anvesh Tiwari · Software Developer
 
-Personal portfolio featuring my AstroBharatAI internship, education and selected software projects.
+[Portfolio](https://portfolio-vert-seven-90.vercel.app/) · [Résumé](Anvesh-Tiwari-Resume.pdf)
 
-- [Parashari AI](https://github.com/Anvesh0928/parashari-ai) — local question answering with FastAPI and ChromaDB
-- [Smart Tracker](https://github.com/Anvesh0928/Expense-Tracker) — expense tracking with Express and MongoDB
-- [Ocean Rush](https://github.com/Anvesh0928/Ocean-Rush-Underwater-Adventure) — Canvas game and Flask leaderboard
+The portfolio includes three stand-alone demos. No login, database, user tracking or API keys are needed. Demo state resets on reload.
 
-[View résumé](Anvesh-Tiwari-Resume.pdf) · [Email](mailto:anveshtiwari190@gmail.com)
+| Demo | What you can try | Full project |
+| --- | --- | --- |
+| Parashari AI | Keyword-based sample FAQ using the project's chat styles | [Voice, retrieval and local model](https://github.com/Anvesh0928/parashari-ai) |
+| Smart Tracker | Add expenses, view category totals and complete tasks using sample data | [Express and MongoDB application](https://github.com/Anvesh0928/Expense-Tracker) |
+| Ocean Rush | Play a short single-player obstacle course | [Game and Flask leaderboard](https://github.com/Anvesh0928/Ocean-Rush-Underwater-Adventure) |
 
-## Local preview
+## Development
 
-Run `python3 -m http.server 8000` in the repository root and open http://localhost:8000. No build step, credentials or third-party scripts are required.
+Run `python3 -m http.server 8000` and open http://localhost:8000 for the static version with illustrated cards. For production run `npm install` and `npm run build`. The build uses headless Chromium on Linux. Set CHROME_PATH to use a local Chrome executable instead.
 
-The page uses semantic HTML, responsive CSS and vanilla JavaScript. The theme switch stores a preference locally. Email links open the visitor's mail app. Copying the address requires clipboard support on HTTPS or localhost.
-
-## Maintenance
-
-Keep the résumé filename and portrait path in sync with index.html. Before publishing, check the anchor links, project disclosures, PDF download, keyboard navigation and both themes at phone and desktop widths.
+The build renders screenshots of the three demos and a 1200 × 630 social card, checks interactions and viewport widths, then outputs the public site in dist. Only those static files are served. Update the canonical URL and social metadata in index.html when changing domains.

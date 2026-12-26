@@ -25,3 +25,14 @@ copy.onclick = async () => {
     statusText.textContent = 'Please copy the address manually.';
   }
 };
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('revealed');
+      reveal.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('article, .split').forEach(node => reveal.observe(node));
+}

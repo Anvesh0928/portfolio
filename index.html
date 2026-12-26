@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://portfolio-vert-seven-90.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anvesh Tiwari | Software Developer">
+<meta property="og:description" content="Explore three interactive projects in Python and JavaScript, my AstroBharatAI internship and my résumé.">
+<meta property="og:url" content="https://portfolio-vert-seven-90.vercel.app/">
+<meta property="og:image" content="https://portfolio-vert-seven-90.vercel.app/ProfilePhoto.jpeg">
+<meta property="og:image:alt" content="Anvesh Tiwari, software developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portfolio-vert-seven-90.vercel.app/ProfilePhoto.jpeg">
 <title>Anvesh Tiwari — Software Developer</title>
 <meta name="description" content="Anvesh Tiwari, software developer and former AstroBharatAI intern. Explore Python and JavaScript projects in local AI, personal finance and browser games.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23045644'/%3E%3Ctext x='6' y='30' fill='white' font-size='28'%3EAt%3C/text%3E%3C/svg%3E">
@@ -32,6 +41,7 @@
 </div>
 <section id="projects" class="wrap">
 <div class="heading"><h2>Selected <em>projects</em></h2><a href="https://github.com/Anvesh0928?tab=repositories">All repositories ↗</a></div>
+<p class="intro">Try a focused demo of each project without signing in, or explore the full source on GitHub.</p>
 <div class="grid">
 <article>
 <div class="art ai" aria-hidden="true">
@@ -46,7 +56,7 @@
 <p>A voice-enabled assistant for astrology and course questions. It checks FAQs first, then searches course materials for relevant passages.</p>
 <div class="tags">Python · FastAPI · ChromaDB · Ollama</div>
 <details><summary>How it works</summary><p>When the local model is offline, the assistant formats retrieved passages into a readable answer. Redis stores conversation history, with an in-memory fallback for local use.</p></details>
-<a href="https://github.com/Anvesh0928/parashari-ai">View source ↗</a></div></article>
+<div class="demo-links"><a class="primary" href="demos/parashari.html">Try FAQ →</a><a href="https://github.com/Anvesh0928/parashari-ai">View source ↗</a></div></div></article>
 <article>
 <div class="art tracker" aria-hidden="true"><svg viewBox="0 0 340 180">
 <g transform="rotate(-6 170 90)"><rect x="65" y="25" width="210" height="130" rx="14" fill="#fffef8"/>
@@ -57,7 +67,7 @@
 <p>An expense and task dashboard that groups spending by category and answers questions about recent purchases.</p>
 <div class="tags">JavaScript · Node.js · Express · MongoDB</div>
 <details><summary>How it works</summary><p>The Express backend queries expenses by signed-in user ID before sending spending context to the OpenAI API. Chart.js turns category totals into a visual breakdown.</p></details>
-<a href="https://github.com/Anvesh0928/Expense-Tracker">View source ↗</a></div></article>
+<div class="demo-links"><a class="primary" href="demos/tracker.html">Try dashboard →</a><a href="https://github.com/Anvesh0928/Expense-Tracker">View source ↗</a></div></div></article>
 <article>
 <div class="art sea" aria-hidden="true"><svg viewBox="0 0 340 180">
 <g fill="none" stroke="#e1fbff" opacity=".7"><circle cx="229" cy="55" r="7"/><circle cx="245" cy="28" r="4"/><circle cx="90" cy="129" r="5"/></g>
@@ -67,13 +77,13 @@
 <p>An underwater browser game with obstacle detection, sound effects and a leaderboard that keeps each player’s best score.</p>
 <div class="tags">TypeScript · Canvas · Python · Flask</div>
 <details><summary>How it works</summary><p>The browser handles movement and collisions. A Flask API saves scores to JSON and removes duplicate entries for each player before returning the rankings.</p></details>
-<a href="https://github.com/Anvesh0928/Ocean-Rush-Underwater-Adventure">View source ↗</a></div></article>
+<div class="demo-links"><a class="primary" href="demos/ocean.html">Play demo →</a><a href="https://github.com/Anvesh0928/Ocean-Rush-Underwater-Adventure">View source ↗</a></div></div></article>
 </div>
 <aside><strong>Library Management System</strong> <span>Book and student records</span><a href="https://69ea338c1dd2d74e73915a6c--inspiring-douhua-fa64fa.netlify.app/login">Open login ↗</a></aside>
 </section>
 <section id="experience" class="wrap split"><h2>Experience</h2>
 <div><div class="label">Jun – Sep 2026</div><h3>Software Developer Intern</h3><strong>AstroBharatAI</strong>
-<p>I helped maintain the website and worked on application features using Python, JavaScript and Firebase. I also tested features and wrote bug reports so the team could track and review issues.</p></div></section>
+<p>During my four-month internship, I worked on application development and website maintenance.</p><ul><li>Updated web features using Python, JavaScript, HTML, CSS and Firebase.</li><li>Tested application features and documented bugs in structured reports for team review.</li><li>Helped troubleshoot issues across the website and application.</li></ul></div></section>
 <section id="about" class="wrap split"><h2>About <em>me</em></h2><div>
 <p>I’m a BCA student based in Faizabad, India. I enjoy working on both sides of a web app, from the controls a user clicks to the API that handles the request.</p>
 <h3>Technical skills</h3><dl>

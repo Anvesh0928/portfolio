@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ocean Rush | Playable demo</title><link rel="stylesheet" href="base.css">
+<style>
+body{background:#082d40;color:white}
+canvas{display:block;width:100%;border-radius:18px;touch-action:manipulation;cursor:pointer;background:#056486}
+header{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+button{margin-top:16px;width:100%}
+</style></head><body><main>
+<nav><a href="../#projects">← Portfolio</a>Single-player demo</nav>
+<header><h1>Ocean Rush</h1><strong id="score">Score 0 · Best 0</strong></header>
+<canvas width="760" height="420" aria-label="Underwater obstacle course. Use the swim button or Space to play."></canvas>
+<button id="swim">Start swimming</button>
+<small>Tap, click or press Space to swim up. Pass through the gaps without touching the coral, surface or seabed. Best score lasts until you reload.</small>
+</main><script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),button=document.querySelector('button');
+let y=210,v=0,score=0,best=0,mode='ready',reefs=[],last=0,elapsed=0;
+const water=ctx.createLinearGradient(0,0,0,420);
+water.addColorStop(0,'#32c6ce');water.addColorStop(1,'#00365c');
+function reset(){
+  y=210;v=0;score=0;
+  reefs=[{x:355,mid:175},{x:607,mid:252},{x:859,mid:195}];
+  updateScore();
+}
+function updateScore(){document.querySelector('#score').textContent='Score '+score+' · Best '+best}
+function draw(){
+  ctx.fillStyle=water;ctx.fillRect(0,0,760,420);
+  ctx.fillStyle='#ffffff13';
+  for(let x=10;x<900;x+=190){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+55,0);ctx.lineTo(x-90,420);ctx.lineTo(x-210,420);ctx.fill()}
+  ctx.strokeStyle='#bef9ff88';ctx.lineWidth=2;
+  for(let i=1;i<33;i++){ctx.beginPath();ctx.arc(i*113%760,i*i*37%420,2+i%7,0,7);ctx.stroke()}
+  for(const r of reefs){
+    for(const direction of [-1,1]){
+      const edge=r.mid+direction*87.5;
+      ctx.fillStyle='#085167';ctx.fillRect(r.x,edge,52,direction*420);
+      ctx.fillStyle='#119590';ctx.fillRect(r.x+5,edge,12,direction*420);
+      ctx.fillStyle='#74e6bd';ctx.fillRect(r.x,edge,52,direction*10);
+    }
+  }
+  ctx.save();ctx.translate(123,y);ctx.rotate(v*.045);
+  ctx.fillStyle='#ff9943';ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(-29,-13);ctx.lineTo(-29,13);ctx.fill();
+  ctx.fillStyle='#ffd55d';ctx.beginPath();ctx.ellipse(0,0,18,13,0,0,7);ctx.fill();
+  ctx.fillStyle='#142f48';ctx.beginPath();ctx.arc(8,-3,3,0,7);ctx.fill();ctx.restore();
+  if(mode!=='play'){
+    ctx.fillStyle='#032c46de';ctx.beginPath();ctx.roundRect(200,166,360,88,20);ctx.fill();
+    ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold 30px Arial';
+    ctx.fillText(mode==='ready'?'Tap to swim':mode==='paused'?'Tap to resume':'Score '+score+' · Try again',380,221);
+  }
+}
+function step(){
+  v+=.255;y+=v;
+  let hit=y<13||y>407;
+  for(const r of reefs){
+    r.x-=2.35;
+    if(r.x<141 && r.x+52>105 && Math.abs(y-r.mid)>74.5)hit=true;
+    if(!r.passed && r.x+52<105){r.passed=true;score++;best=Math.max(best,score);updateScore()}
+  }
+  if(reefs[0].x < -52){reefs.shift();reefs.push({x:reefs.at(-1).x+252,mid:135+Math.random()*150})}
+  if(hit){mode='over';button.textContent='Play again'}
+}
+function frame(now){
+  if(mode!=='play')return;
+  elapsed+=Math.min(60,now-last);last=now;
+  while(elapsed>=1000/60 && mode==='play'){step();elapsed-=1000/60}
+  draw();if(mode==='play')requestAnimationFrame(frame);
+}
+function swim(){
+  if(mode!=='play'){
+    if(mode!=='paused')reset();
+    mode='play';last=performance.now();elapsed=0;button.textContent='Swim up';requestAnimationFrame(frame);
+  }
+  v=-5.6;
+}
+button.onclick=canvas.onclick=swim;
+document.addEventListener('keydown',event=>{
+  if(event.code==='Space'){event.preventDefault();if(!event.repeat)swim()}
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && mode==='play'){mode='paused';button.textContent='Resume';draw()}
+});
+reset();draw();
+</script></body></html>

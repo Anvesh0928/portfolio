@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parashari AI | FAQ demo</title>
+<link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#faf5e8;color:#591c21}
+.chat-container{width:100%;margin:0}
+.chat-history{height:295px}
+.chat-header{padding:12px}
+.message{font-size:16px}
+.controls{padding:16px}
+.controls button{color:#591c21;border-color:#d4af37}
+.controls button.go{background:#591c21;color:white}
+.prompts{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+@media(max-width:480px){.chat-history{padding:12px}.controls{padding:10px}}
+</style></head><body><main>
+<nav><a href="../#projects">← Portfolio</a>Local FAQ demo</nav>
+<div class="chat-container">
+<div class="chat-header"><h1>Parashari AI</h1><p>Course &amp; learning assistant</p></div>
+<div class="chat-history" role="log" aria-label="Conversation"></div>
+<div class="controls"><div class="prompts"><button>What is a birth chart?</button><button>What is a nakshatra?</button><button>How does this demo work?</button></div>
+<form><input aria-label="Question" placeholder="Ask a question…" maxlength="180" required><button class="go">Ask</button></form></div></div>
+<small>Try a suggested question or type your own. This preview matches keywords against a small FAQ. The full project adds voice input, document search and a local language model.</small>
+</main><script>
+const log = document.querySelector('[role=log]');
+function say(role, text) {
+  const row = document.createElement('div');
+  row.className = 'message ' + role + '-message';
+  const bubble = document.createElement('div');
+  bubble.className = 'message-content';
+  bubble.textContent = text;
+  row.append(bubble);
+  log.append(row);
+  log.scrollTop = log.scrollHeight;
+}
+const faq = [
+  [/nakshatra|lunar mansion/i, 'In Vedic astrology, a nakshatra is one of 27 divisions along the Moon’s path. Each spans 13 degrees and 20 minutes.'],
+  [/chart|kundli|kundali|horoscope/i, 'A birth chart maps the positions of the Sun, Moon and planets for a particular time and place of birth.'],
+  [/demo|work|model|voice/i, 'I match words in your question to a short list of answers. Everything runs in this tab, without sending your question to a server.'],
+  [/hello|namaste|^hi\b/i, 'Namaste! Try asking about a birth chart or a nakshatra.']
+];
+function ask(question) {
+  if (!question.trim()) return;
+  say('user',question);
+  const match = faq.find(([pattern])=>pattern.test(question));
+  say('assistant',match ? match[1] : 'That topic is outside this sample FAQ. Try “What is a birth chart?”');
+}
+say('assistant','Namaste! What would you like to learn about?');
+ask('What is a birth chart?');
+document.querySelectorAll('.prompts button').forEach(btn=>btn.onclick=()=>ask(btn.textContent));
+document.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  const field=document.querySelector('input');
+  ask(field.value);
+  field.value='';
+  field.focus();
+};
+</script></body></html>

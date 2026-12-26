@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Tracker | Dashboard demo</title>
+<link rel="stylesheet" href="tracker.css"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#eaf2ef}
+.stats-grid{gap:8px;font-size:14px}
+.stat-value,.nav-brand{color:#14704d;overflow-wrap:anywhere}
+.card{margin-bottom:14px}
+#bar{display:flex;height:18px;border-radius:20px;overflow:hidden;margin:20px 0 12px;background:#eee}
+#legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+.row span{flex:1}
+.row button{font-size:14px;padding:4px 8px}
+form{flex-wrap:wrap}
+input{flex:1 1 125px!important;width:100%}
+input[type=checkbox]{width:20px;height:20px;flex:none!important}
+@media(max-width:520px){.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px}.stat-value{font-size:17px}.card{padding:14px}.row{font-size:14px}}
+</style></head><body><main>
+<nav><a href="../#projects">← Portfolio</a>Sample data · Resets on reload</nav>
+<section class="card"><h1 class="nav-brand">Smart Tracker</h1>
+<div class="stats-grid" aria-live="polite"></div><div id="bar"></div><div id="legend"></div></section>
+<section class="card"><h2>Expenses</h2><div id="expenses"></div>
+<form id="expense"><input name="title" aria-label="Description" placeholder="Description" maxlength="40" required>
+<input name="amount" type="number" min=".01" max="999999" step=".01" placeholder="Amount (₹)" aria-label="Amount in rupees" required>
+<select name="category" aria-label="Category"><option>Food</option><option>Travel</option><option>Bills</option><option>Shopping</option><option>Others</option></select>
+<button class="go">Add expense</button></form></section>
+<section class="card"><h2>Daily tasks</h2><div id="tasks"></div><form id="task"><input name="title" placeholder="New task" aria-label="New task" required maxlength="50"><button class="go">Add task</button></form></section>
+<small>Try adding an expense or completing a task. This sample keeps changes in memory. Accounts, sync and AI insights are available in the full project only.</small>
+</main><script>
+const expenses=[['Groceries',850,'Food'],['Metro pass',500,'Travel'],['Internet',650,'Bills']];
+const tasks=[['Review subscriptions',false],['Pay internet bill',true]];
+const colors={Food:'#168566',Travel:'#e4a63a',Bills:'#537acb',Shopping:'#b269aa',Others:'#778399'};
+const money=value=>'₹'+value.toLocaleString('en-IN',{maximumFractionDigits:2});
+const el=(tag,label='')=>{const node=document.createElement(tag);node.textContent=label;return node};
+const get=selector=>document.querySelector(selector);
+function totals(){
+  const total=expenses.reduce((sum,item)=>sum+item[1],0);
+  const done=tasks.filter(t=>t[1]).length;
+  get('.stats-grid').replaceChildren();
+  for(const [name,value] of [['Total expenses',money(total)],['Pending tasks',tasks.length-done],['Completed',done]]){
+    const box=el('div',name),stat=el('div',value);
+    box.className='stat-item';stat.className='stat-value';box.append(stat);get('.stats-grid').append(box);
+  }
+  get('#bar').replaceChildren();get('#legend').replaceChildren();
+  for(const [category,color] of Object.entries(colors)){
+    const value=expenses.filter(e=>e[2]===category).reduce((s,e)=>s+e[1],0);
+    if(!value)continue;
+    const part=el('div');part.style.background=color;part.style.width=value/total*100+'%';get('#bar').append(part);
+    const label=el('span',category+' '+money(value));label.style.borderBottom='3px solid '+color;get('#legend').append(label);
+  }
+}
+function list(data,target){
+  const root=get(target);root.replaceChildren();
+  data.forEach((item,index)=>{
+    const row=el('div');row.className='row';
+    if(data===tasks){
+      const check=el('input');check.type='checkbox';check.checked=item[1];check.setAttribute('aria-label',item[0]);
+      check.onchange=()=>{item[1]=check.checked;totals()};row.append(check);
+    }
+    row.append(el('span',item[0]));
+    if(data===expenses)row.append(el('strong',money(item[1])));
+    const remove=el('button','Remove');remove.setAttribute('aria-label','Remove '+item[0]);
+    remove.onclick=()=>{data.splice(index,1);list(data,target)};
+    row.append(remove);root.append(row);
+  });
+  totals();
+}
+for(const [name,data] of [['expense',expenses],['task',tasks]]){
+  const target='#'+name+'s';list(data,target);
+  get('#'+name).onsubmit=event=>{
+    event.preventDefault();
+    const fields=new FormData(event.target), title=fields.get('title').trim();
+    if(!title)return;
+    data.push(data===expenses?[title,Number(fields.get('amount')),fields.get('category')]:[title,false]);
+    list(data,target);event.target.reset();
+  };
+}
+</script></body></html>
