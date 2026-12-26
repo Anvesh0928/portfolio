@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 
 
 await mkdir('dist', {recursive:true});
-for (const path of ['index.html','script.js','style.css','demos','ProfilePhoto.jpeg','Anvesh-Tiwari-Resume.pdf']) {
+for (const path of ['index.html','script.js','style.css','demos','developer.gif','developer.png','ProfilePhoto.jpeg','Anvesh-Tiwari-Resume.pdf']) {
   await cp(path,'dist/'+path,{recursive:true});
 }
 let stage='dependencies';
