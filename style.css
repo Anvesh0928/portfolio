@@ -48,8 +48,9 @@ p,dd,aside span{color:var(--soft)}
 .hero p{max-width:530px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;margin:0}
 .hero .bio{font-size:15px;margin:15px 0 30px}
 figure{position:relative;justify-self:center;margin:0;width:min(78%,330px)}
-figure img,figure:before{border-radius:300px 300px 12px 12px}
-figure img{display:block;width:100%;height:auto;aspect-ratio: .85;object-fit:cover;object-position:50% 20%}
+.portrait,figure:before{border-radius:300px 300px 12px 12px}
+.portrait{display:block;position:relative;aspect-ratio:.85;overflow:hidden}
+.portrait img{position:absolute;display:block;width:182%;height:auto;left:-28%;top:-23%}
 figure:before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--accent);z-index:-1}
 figure svg{position:absolute;width:22%;right:-4%;top:3%;color:var(--accent)}
 section.wrap{border-top:1px solid var(--line);padding:62px 0}

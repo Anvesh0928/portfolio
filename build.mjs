@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 
 
 await mkdir('dist', {recursive:true});
-for (const path of ['index.html','script.js','style.css','demos','developer.gif','developer.png','ProfilePhoto.jpeg','Anvesh-Tiwari-Resume.pdf']) {
+for (const path of ['index.html','script.js','style.css','demos','developer.gif','developer.png','anvesh.webp','Anvesh-Tiwari-Resume.pdf']) {
   await cp(path,'dist/'+path,{recursive:true});
 }
 let stage='dependencies';
@@ -29,7 +29,7 @@ browser=await puppeteer.launch({
   };
   await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
   await open('social.html',1200,630);
-  await page.screenshot({path:'dist/share.jpg',quality:92});
+  await page.screenshot({path:'dist/share-portrait.jpg',quality:92});
   let html=await readFile('index.html','utf8');
   for(const name of ['parashari','tracker','ocean']){
     stage=name;
@@ -48,7 +48,7 @@ browser=await puppeteer.launch({
       if(!await page.$eval('[role=log]',el=>el.textContent.includes('27 divisions')))problems.push('faq');
     }
   }
-  html=html.replaceAll('/ProfilePhoto.jpeg','/share.jpg');
+  html=html.replaceAll('/anvesh.webp','/share-portrait.jpg');
   await writeFile('dist/index.html',html);
   stage='width';
   for(const width of [320,390,768,1280]){
