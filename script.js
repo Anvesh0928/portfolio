@@ -13,19 +13,6 @@ theme.onclick = () => {
   try { localStorage.setItem('portfolio-theme', document.documentElement.dataset.theme); } catch {}
 };
 
-const copy = document.querySelector('#copy');
-const statusText = document.querySelector('[role=status]');
-copy.hidden = !navigator.clipboard;
-copy.onclick = async () => {
-  const email = document.querySelector('.email');
-  try {
-    await navigator.clipboard.writeText(email.href.slice(7));
-    statusText.textContent = 'Copied!';
-  } catch {
-    statusText.textContent = 'Please copy the address manually.';
-  }
-};
-
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {

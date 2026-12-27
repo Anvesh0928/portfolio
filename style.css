@@ -82,8 +82,8 @@ dl{display:grid;grid-template-columns:115px 1fr;gap:8px}
 dd{margin:0}
 footer{background:#103d34;color:white;padding:60px 0 32px}
 footer em,footer p{color:#c0ded0}
-.email{font-size:clamp(18px,3.5vw,38px);letter-spacing:-.04em}
-#copy{margin:12px 6px}
+.primary.email{display:inline-flex;align-items:center;gap:10px;margin-top:8px;background:var(--paper);color:var(--ink)}
+[data-theme=dark] .primary.email{background:var(--button);color:var(--white)}
 .links{border-top:1px solid #ffffff55;margin-top:44px;padding-top:24px;flex-wrap:wrap;gap:24px}
 @media(max-width:900px){
 .grid{grid-template-columns:1fr}
@@ -154,7 +154,7 @@ article:focus-within{border-color:var(--edge)}
   nav a:hover,summary:hover,.split li:hover,dd:hover,dt:hover,dt:has(+dd:hover),dt:hover+dd{color:var(--accent)}
   .outline:hover,#theme:hover{background:var(--card);border-color:var(--edge)}
   .resume:hover,.primary:hover,.outline:hover,#theme:hover{box-shadow:var(--lift-shadow)}
-  #copy:hover{color:#171719;background:#fff;border-color:#fff}
+  .primary.email:hover{box-shadow:0 6px 22px #ffffff30}
   article:hover{border-color:var(--edge);box-shadow:var(--lift-shadow)}
   aside:hover strong,.split:hover h2,.split h3:hover,.hero h1:hover{color:var(--accent)}
   .split:hover h2 em,.hero h1:hover em{color:var(--ink)}
@@ -167,7 +167,7 @@ article:focus-within{border-color:var(--edge)}
       background-color .22s,background-size .28s,border-color .24s,box-shadow .3s;
   }
   .brand:hover img{scale:1.08;rotate:-5deg}
-  .primary:hover,.resume:hover,.outline:hover,#copy:hover{translate:0 -3px}
+  .primary:hover,.resume:hover,.outline:hover{translate:0 -3px}
   #theme:hover{rotate:16deg;scale:1.06}
   article:hover{translate:0 -5px}
   article:hover .shot img{scale:1.045}
