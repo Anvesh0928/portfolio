@@ -39,7 +39,7 @@ nav{gap:36px}
 .resume{padding:10px 19px}
 .outline{border:1px solid var(--line)}
 .hero,.split,.grid{display:grid;align-items:center}
-.hero{grid-template-columns:1.6fr 1fr;padding:78px 0 88px}
+.hero{grid-template-columns:1.6fr 1fr;padding:56px 0 64px}
 .label,.tags{font:bold 12px/1.6 monospace;letter-spacing:1.5px;text-transform:uppercase}
 i{width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px #40b58620;margin-left:5px}
 h1,h2{font:normal clamp(60px,7.7vw,106px)/1.05 Georgia,serif;letter-spacing:-.065em;margin:20px 0}
@@ -47,17 +47,17 @@ h2{font-size:clamp(40px,4.5vw,64px);margin:0}
 p,dd,aside span{color:var(--soft)}
 .hero p{max-width:530px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;margin:0}
 .hero .bio{font-size:15px;margin:15px 0 30px}
-figure{position:relative;justify-self:center;margin:0;width:min(78%,330px)}
-.portrait,figure:before{border-radius:300px 300px 12px 12px}
-.portrait{display:block;position:relative;aspect-ratio:.85;overflow:hidden}
-.portrait img{position:absolute;display:block;width:182%;height:auto;left:-28%;top:-23%}
+figure{position:relative;justify-self:center;margin:0;width:clamp(210px,22vw,270px)}
+.portrait,figure:before{border-radius:26px}
+.portrait{display:block;position:relative;aspect-ratio:9/16;overflow:hidden;box-shadow:0 14px 36px -16px #0005}
+.portrait img{display:block;width:100%;height:auto}
 figure:before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--accent);z-index:-1}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .portrait{transition:box-shadow .4s ease}
-  .portrait img{transform-origin:42% 24%;transition:transform .55s cubic-bezier(.22,.68,.26,1)}
+  .portrait img{transform-origin:center;transition:transform .55s cubic-bezier(.22,.68,.26,1)}
   figure:hover .portrait{box-shadow:0 16px 36px -12px #10101455}
   [data-theme=dark] figure:hover .portrait{box-shadow:0 0 0 1px #ffffff33,0 10px 38px -8px #ffffff24}
-  figure:hover .portrait img{transform:scale(1.055)}
+  figure:hover .portrait img{transform:scale(1.03)}
 }
 section.wrap{border-top:1px solid var(--line);padding:62px 0}
 .heading{margin-bottom:34px}
@@ -99,6 +99,9 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}
 nav a,.links a{font-size:14px}
 .hero,.split,article{display:flex;flex-direction:column;gap:0}
 .hero{align-items:start;padding:36px 0 40px;position:relative}
+.portrait,figure:before{border-radius:16px}
+.portrait{aspect-ratio:.85}
+.portrait img{position:absolute;width:182%;left:-28%;top:-23%;transform-origin:42% 24%}
 figure{position:absolute;top:35px;right:0;width:min(22%,92px)}
 h1{font-size:clamp(38px,10.5vw,68px);margin:18px 0 28px}
 .label{font-size:10px}
